@@ -1,0 +1,23 @@
+# OpenSpec validation job. Replace all {{...}} placeholders.
+# Put the registry token in a masked CI/CD variable named NPM_AUTH_TOKEN.
+openspec-validate:
+  stage: test
+  image: {{INTERNAL_NODE_IMAGE}}   # Node >= 20.19
+  variables:
+    npm_config_registry: "{{NPM_REGISTRY_URL}}"
+    npm_config_cache: "$CI_PROJECT_DIR/.npm"
+    OPENSPEC_TELEMETRY: "0"
+    DO_NOT_TRACK: "1"
+  cache:
+    key: openspec-{{OPENSPEC_VERSION}}
+    paths:
+      - .npm/
+  before_script:
+    # Host part of the registry URL, without the scheme
+    - echo "//{{NPM_REGISTRY_HOST_PATH}}:_authToken=${NPM_AUTH_TOKEN}" > .npmrc
+  script:
+    - npm install -g @fission-ai/openspec@{{OPENSPEC_VERSION}}
+    - openspec validate
+  rules:
+    - changes:
+        - openspec/**/*
