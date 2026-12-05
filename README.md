@@ -48,6 +48,17 @@ In Copilot chat (agent mode), ask:
 | `assets/vscode-settings.json` | VS Code terminal profile that loads the environment script |
 | `references/troubleshooting.md` | Error table |
 
+## Templates
+
+Standalone HTML pages. Download the file and open it in a browser; it needs no build or server.
+
+| Template | Purpose |
+|---|---|
+| [Template 1: database-only change, brownfield, no tests](templates/template-1-database-only-brownfield.html) | Add OpenSpec to an existing SQL Server database (AdventureWorks2022 example), then make pure SQL changes step by step, with SQL verify scripts, snapshots and a rollback round trip in place of a test suite |
+
+Download: open the file on GitHub and use **Download raw file**, or run
+`curl -LO https://raw.githubusercontent.com/dertnius/openspec-enabler/main/templates/template-1-database-only-brownfield.html`
+
 ## Security
 
 - Never commit registry tokens. Put them in `.npmrc` outside the repo, or in a masked CI/CD variable.
