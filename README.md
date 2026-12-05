@@ -48,6 +48,12 @@ In Copilot chat (agent mode), ask:
 | `assets/vscode-settings.json` | VS Code terminal profile that loads the environment script |
 | `references/troubleshooting.md` | Error table |
 
+## Examples
+
+| Example | Purpose |
+|---|---|
+| [examples/bug-tracker-dotnet](examples/bug-tracker-dotnet/README.md) | Hands-on OpenSpec lab. You build a .NET Bug Tracker with the Copilot CLI, one feature at a time. |
+
 ## Security
 
 - Never commit registry tokens. Put them in `.npmrc` outside the repo, or in a masked CI/CD variable.

@@ -1,0 +1,50 @@
+schema: spec-driven
+githubCopilot:
+  cloudAgent: false
+
+context: |
+  Domain: Bug Tracker web application. It is a demo for a lab that teaches
+  Spec-Driven Development (SDD) with OpenSpec and GitHub Copilot CLI.
+
+  Technology:
+  - Backend: ASP.NET Core Minimal API on .NET 10, C#
+  - Frontend: one static page (wwwroot/index.html) with plain JavaScript and CSS
+  - Storage: in memory only, one singleton store, no database
+  - Tests: xUnit and Microsoft.AspNetCore.Mvc.Testing (WebApplicationFactory)
+  - Time: TimeProvider, so that tests can set the clock
+
+  Environment limits:
+  - No internet access. Use only the configured NuGet feed.
+  - No npm, no JavaScript framework, no CDN link.
+
+  Test discipline (mandatory):
+  - Use Red, Green, Refactor.
+  - For each scenario in a spec, write a failing test first, then the code.
+
+  Conventions:
+  - Nullable reference types are on. Warnings are errors.
+  - JSON uses camelCase names. Enums are strings.
+  - Errors use problem details (application/problem+json).
+  - Keep public API contracts backward compatible.
+
+rules:
+  proposal:
+    - State what is out of scope
+    - Include a rollback plan
+  specs:
+    - Write each scenario as GIVEN, WHEN, THEN
+    - Give the HTTP status code for each API scenario
+    - Use existing patterns before you add a new one
+  tasks:
+    - Group tasks below `## N. Group name` headings
+    - Write each task as a checkbox in the form `- [ ] N.M Task description`
+    - Keep each task small and name the spec scenario that it covers
+    - Put the tasks in this order - tests, implementation, refactor
+
+operations:
+  apply:
+    guidance:
+      - Run `dotnet test --filter` for the changed tests before the full `dotnet test`
+      - Keep each diff small
+      - Mark each task as done immediately after you complete it
+      - Stop and ask if a task needs a NuGet package that is not in the feed
